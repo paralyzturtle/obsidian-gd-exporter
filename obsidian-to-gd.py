@@ -6,13 +6,12 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-# File Paths
+# Configuration
 VAULT_PATH = r"insert/filepath/here"
 DRIVE_ROOT_FOLDER = "insert name of drive folder"
 CONVERT_TO_GDOCS = True
 SKIP_DIRS = {".obsidian", ".trash", ".git"}
 SCOPES = ["https://www.googleapis.com/auth/drive.file"]
-
 
 def authenticate():
     creds = None
@@ -79,7 +78,6 @@ def upload_markdown(service, file_path, parent_id):
     service.files().create(body=metadata, media_body=media, fields="id").execute()
     print(f"Uploaded: {file_path.name}")
 
-
 def export_vault():
     service = authenticate()
     root_id = get_or_create_folder(service, DRIVE_ROOT_FOLDER)
@@ -97,7 +95,6 @@ def export_vault():
         for f in files:
             if f.endswith(".md"):
                 upload_markdown(service, current_path / f, parent_id)
-
 
 if __name__ == "__main__":
     export_vault()
