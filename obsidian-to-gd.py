@@ -7,15 +7,14 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 # File Paths
-VAULT_PATH = r"C:\Users\Katie\OneDrive\Desktop\Obsidian Test Folder"
-DRIVE_ROOT_FOLDER = "Obsidian Expor"
+VAULT_PATH = r"insert/filepath/here"
+DRIVE_ROOT_FOLDER = "insert name of drive folder"
 CONVERT_TO_GDOCS = True
 SKIP_DIRS = {".obsidian", ".trash", ".git"}
 SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 
 
 def authenticate():
-    """Handles OAuth2 login and caches token.json for future runs."""
     creds = None
     if os.path.exists("token.json"):
         creds = Credentials.from_authorized_user_file("token.json", SCOPES)
@@ -30,11 +29,9 @@ def authenticate():
     return build("drive", "v3", credentials=creds)
 
 def escape_drive_query(value):
-    """Escapes backslashes and apostrophes for Google Drive query strings."""
     return value.replace("\\", "\\\\").replace("'", "\\'")
 
 def get_or_create_folder(service, name, parent_id=None):
-    """Finds an existing folder by name or creates it."""
     escaped_name = escape_drive_query(name)
     query = (
         f"name='{escaped_name}' "
@@ -60,7 +57,6 @@ def get_or_create_folder(service, name, parent_id=None):
     return folder["id"]
 
 def upload_markdown(service, file_path, parent_id):
-    """Uploads a markdown file if it doesn't already exist, optionally converting to a Google Doc."""
     file_name = file_path.stem if CONVERT_TO_GDOCS else file_path.name
     escaped_name = escape_drive_query(file_name)
 
