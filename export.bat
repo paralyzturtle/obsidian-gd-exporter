@@ -14,4 +14,4 @@ if not "%EXITCODE%"=="0" (
     exit /b %EXITCODE%
 )
 
-powershell -NoProfile -Command "$log = Get-Content -LiteralPath $env:LOG -Encoding UTF8 -ErrorAction SilentlyContinue; $u = @($log | Select-String '^Uploaded:').Count; $s = @($log | Select-String '^Skipped').Count; $msg = 'Uploaded: ' + $u + ' | Skipped: ' + $s; (New-Object -ComObject WScript.Shell).Popup($msg, 6, 'Obsidian Export Complete', 64) | Out-Null"
+powershell -NoProfile -Command "$log = Get-Content -LiteralPath $env:LOG -Encoding UTF8 -ErrorAction SilentlyContinue; $n = @($log | Select-String '^Uploaded:').Count; $u = @($log | Select-String '^Updated:').Count; $s = @($log | Select-String '^Skipped').Count; $msg = 'New: ' + $n + ' | Updated: ' + $u + ' | Skipped: ' + $s; (New-Object -ComObject WScript.Shell).Popup($msg, 6, 'Obsidian Export Complete', 64) | Out-Null"
