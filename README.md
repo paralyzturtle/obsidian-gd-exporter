@@ -35,9 +35,9 @@ pip install google-api-python-client google-auth-oauthlib
 Update the configuration:
 
 ```python
-VAULT_PATH = r"/path/to/your/obsidian/vault"  # Windows example: r"C:\Users\You\Documents\MyVault"
-DRIVE_ROOT_FOLDER = "Obsidian Export"
-CONVERT_TO_GDOCS = True  # Set to False to keep raw .md files
+VAULT_PATH = r"/insert/filepath/here"
+DRIVE_ROOT_FOLDER = "Insert Google Drive Folder"
+CONVERT_TO_GDOCS = True  # Set to false to keep .md
 SKIP_DIRS = {".obsidian", ".trash", ".git"}
 SCOPES = ["[https://www.googleapis.com/auth/drive.file](https://www.googleapis.com/auth/drive.file)"]
 ```
@@ -51,8 +51,6 @@ Run the script from inside the folder containing `credentials.json`:
 ```bash
 python your_script_name.py
 ```
-
-On the first run, a browser window opens to authenticate your Google account and caches the session in `token.json` for future runs.
 
 ### Run Desktop Shortcut
 
@@ -75,7 +73,7 @@ if not "%EXITCODE%"=="0" (
     exit /b %EXITCODE%
 )
 
-powershell -NoProfile -Command "$log = Get-Content -LiteralPath $env:LOG -Encoding UTF8 -ErrorAction SilentlyContinue; $u = @($log | Select-String '^Uploaded:').Count; $s = @($log | Select-String '^Skipped').Count; $msg = 'Uploaded: ' + $u + ' | Skipped: ' + $s; (New-Object -ComObject WScript.Shell).Popup($msg, 6, 'Obsidian Export Complete', 64) | Out-Null"
+powershell -NoProfile -Command "$log = Get-Content -LiteralPath $env:LOG -Encoding UTF8 -ErrorAction SilentlyContinue; $n = @($log | Select-String '^Uploaded:').Count; $u = @($log | Select-String '^Updated:').Count; $s = @($log | Select-String '^Skipped').Count; $msg = 'New: ' + $n + ' | Updated: ' + $u + ' | Skipped: ' + $s; (New-Object -ComObject WScript.Shell).Popup($msg, 6, 'Obsidian Export Complete', 64) | Out-Null"
 ```
 
 Right-click `export.bat` → **Send to → Desktop (create shortcut)**. Keep the original `.bat` inside project folder so `%~dp0` resolves to the directory. Optional, but open the shortcut's **Properties** to set **Run: Minimized** and pick a custom icon, which I've included in images.
