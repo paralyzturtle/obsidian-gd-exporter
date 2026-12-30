@@ -7,6 +7,7 @@ A Python script that exports markdown files from my Obsidian vault to Google Dri
 - **Preserves folder structure:** Recreates vault structure inside Drive.
 - **Google Docs conversion:** Upload notes as editable Google Docs or optionally keep as `.md` files.
 - **Skips duplicates:** Checks the Drive folder before uploading so re-runs skip pre-existing notes.
+- **Updates existing files:** Can update files that were modified in Obsidian and sync to GDrive.
 - **Handles special characters:** Folder/file names like `Katie's Notes` won't crash the run.
 - **Ignores internal vault folders:** Skips `.obsidian`, `.trash`, and `.git`.
 - **Least-privilege OAuth 2.0:** Uses `drive.file` scope, limiting access to files and folders created by the script.
